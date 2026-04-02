@@ -1,0 +1,17 @@
+# Deploy en Render.com (gratis)
+# 1. Crear cuenta en render.com
+# 2. New > Web Service > Connect repo o "Deploy from GitHub"
+# 3. Seleccionar este directorio
+# 4. Build Command: pip install -r requirements.txt
+# 5. Start Command: gunicorn app:app
+# 6. Free tier = 750 horas/mes (suficiente)
+
+services:
+  - type: web
+    name: edge-tts-server
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: PORT
+        value: 10000
